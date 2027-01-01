@@ -8,13 +8,13 @@ pub struct Component;
 
 /// Load order matters: notice, library, languages, adapter.
 const SCRIPT: &str = concat!(
-    include_str!("../client/notice.js"),
+    include_str!(concat!(env!("OUT_DIR"), "/notice.js")),
     "\n;\n",
-    include_str!("../vendor/highlight.min.js"),
+    include_str!("../node_modules/@highlightjs/cdn-assets/highlight.min.js"),
     "\n;\n",
-    include_str!("../vendor/dockerfile.min.js"),
+    include_str!("../node_modules/@highlightjs/cdn-assets/languages/dockerfile.min.js"),
     "\n;\n",
-    include_str!("../vendor/powershell.min.js"),
+    include_str!("../node_modules/@highlightjs/cdn-assets/languages/powershell.min.js"),
     "\n;\n",
     include_str!("../client/adapter.js")
 );
@@ -66,10 +66,8 @@ mod tests {
 
     #[test]
     fn the_upstream_notice_is_code_so_minification_keeps_it() {
-        let notice = include_str!("../client/notice.js");
-        let assignment = notice.lines().nth(1).expect("assignment");
-        assert!(assignment.starts_with("window.satz"));
+        let assignment = SCRIPT.lines().next().expect("licence assignment");
+        assert!(assignment.starts_with("window.satzHighlightjsNotice = "));
         assert!(assignment.contains("Copyright (c)"));
-        assert!(SCRIPT.starts_with(notice));
     }
 }
