@@ -1,6 +1,6 @@
 [package]
 name = "satz-plugin-highlightjs"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Highlight.js browser highlighting for Satz."
 repository = "https://github.com/satz-rs/satz-plugin-highlightjs"
